@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CateringHub: hire a caterer in Durban</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16313a;--paper:#f6f8f7;--line:#d5dedb;--accent:#e0a21b;--accent-d:#b57f0a;--muted:#5b6f73;--err:#b3261e;--ok:#1f7a4d}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:var(--ink);color:#fff}
+#nav nav{display:flex;gap:22px;align-items:center}
+#nav nav a{text-decoration:none}
+#nav nav a:not(.btn):hover{text-decoration:underline}
+.burger{display:none;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:9px 10px;line-height:0}
+.burger:hover{background:rgba(255,255,255,.12);color:#fff}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px 0;transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.brand{font-size:1.35rem;font-weight:800;text-decoration:none}
+button,.btn{background:var(--accent);color:#1b1500;border:0;border-radius:6px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--accent-d);color:#fff}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button.ghost:hover{background:var(--line);color:var(--ink)}
+.hero{padding:56px 5vw 32px;max-width:900px}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:55ch}
+.filters{display:flex;flex-wrap:wrap;gap:12px;padding:0 5vw 24px}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;width:100%}
+.filters input,.filters select{width:auto;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;padding:0 5vw 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:1.2rem}
+.meta{color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.85rem}
+.price{font-weight:700;margin-top:auto}
+.empty{padding:0 5vw 60px;color:var(--muted)}
+.wrap{max-width:820px;margin:40px auto;padding:0 5vw}
+.narrow{max-width:440px}
+.sp{margin-top:40px}
+form{display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;margin:16px 0}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+fieldset{border:1px solid var(--line);border-radius:6px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.chk{flex-direction:row;align-items:center;gap:6px;font-weight:400}
+.chk input{width:auto}
+.msg{padding:10px 12px;border-radius:6px;margin:4px 0}
+.msg.err{background:#fbe9e7;color:var(--err)}
+.msg.ok{background:#e4f4ec;color:var(--ok)}
+.row{flex-direction:row;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:200px}
+.badge{padding:3px 12px;border-radius:99px;font-size:.85rem;font-weight:600;text-transform:capitalize}
+.pending{background:#fff3d6;color:#7a5600}.accepted{background:#e4f4ec;color:var(--ok)}
+.declined{background:#fbe9e7;color:var(--err)}.cancelled{background:#e9eeed;color:var(--muted)}
+dialog{border:0;border-radius:12px;padding:24px;width:min(480px,92vw);max-height:90vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(22,49,58,.55)}
+dialog form{padding:0;border:0;margin:12px 0}
+.stars{--r:0;display:inline-block;font-size:1.05rem;letter-spacing:2px;line-height:1;background:linear-gradient(90deg,var(--accent) calc(var(--r) / 5 * 100%),var(--line) 0);-webkit-background-clip:text;background-clip:text;color:transparent;vertical-align:middle}
+.rating{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--muted)}
+.rating b{color:var(--ink)}
+.rate{display:flex;flex-direction:row-reverse;justify-content:flex-end}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate label{font-size:2.2rem;line-height:1;color:var(--line);cursor:pointer;padding:0 2px;font-weight:400}
+.rate input:checked~label,.rate label:hover,.rate label:hover~label{color:var(--accent)}
+.rate input:focus-visible+label{outline:3px solid var(--accent);border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.review{border-top:1px solid var(--line);padding:10px 0;font-size:.95rem}
+.how{padding:40px 5vw 56px;background:#fff;border-top:1px solid var(--line)}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:0;margin:20px 0 0;list-style:none;counter-reset:s}
+.how li{counter-increment:s}
+.how li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;margin-bottom:8px}
+.how h3{font-size:1.1rem}
+footer{padding:22px 5vw;background:var(--ink);color:#c9d6d3;font-size:.9rem}
+@media (max-width:720px){
+ .burger{display:block}
+ #nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);padding:6px 5vw 18px;border-top:1px solid rgba(255,255,255,.15)}
+ #nav nav.open{display:flex}
+ #nav nav a,#nav nav span{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+ #nav nav .btn{margin-top:14px;text-align:center;border:0}
+ .filters input,.filters select{width:100%}
+ .row{align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="nav"></header>
+<main id="app"></main>
+<footer>&copy; 2026 CateringHub, Durban, South Africa</footer>
+<dialog id="dlg"></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('ch_'+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem('ch_'+k,JSON.stringify(v));
+const EVENTS=['Weddings','Corporate','Birthdays','Funerals'];
+const SEED=[
+ {id:1,name:'Umhlanga Table Co.',area:'Umhlanga',events:['Weddings','Corporate'],from:8500,rating:4.8,count:24,about:'Plated three-course menus and live carving stations.'},
+ {id:2,name:'Zulu Kitchen Catering',area:'Durban Central',events:['Weddings','Birthdays','Funerals'],from:4200,rating:4.7,count:31,about:'Traditional dishes cooked in large pots for big gatherings.'},
+ {id:3,name:'Berea Bites',area:'Berea',events:['Corporate','Birthdays'],from:3000,rating:4.5,count:18,about:'Finger foods, platters and boxed lunches for offices.'},
+ {id:4,name:'Ballito Braai Masters',area:'Ballito',events:['Birthdays','Corporate','Weddings'],from:5500,rating:4.6,count:22,about:'Braai buffets with salads, pap and sides.'},
+ {id:5,name:'Spice Route Durban',area:'Overport',events:['Weddings','Birthdays'],from:6000,rating:4.9,count:40,about:'Durban curries, biryani and a full dessert table.'},
+ {id:6,name:'Pinetown Party Plates',area:'Pinetown',events:['Birthdays','Funerals'],from:2500,rating:4.3,count:12,about:'Affordable buffet trays with free delivery in the area.'}];
+let users=load('users',[]),caterers=load('caterers',null),bookings=load('bookings',[]),reviews=load('reviews',[]);
+if(!caterers)caterers=SEED;
+caterers.forEach(c=>{if(c.count==null)c.count=c.rating?20:0});save('caterers',caterers);
+const me=()=>load('session',null);
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'});
+const todayStr=()=>new Date().toLocaleDateString('en-CA');
+const stars=c=>c.count?`<span class="rating"><span class="stars" style="--r:${c.rating}" role="img" aria-label="${c.rating} out of 5 stars">★★★★★</span><b>${c.rating}</b>(${c.count} review${c.count==1?'':'s'})</span>`:'<span class="rating">New listing, no reviews yet</span>';
+const revs=id=>{const l=reviews.filter(r=>r.catererId==id).slice(-3).reverse();return l.length?'<h3>Recent reviews</h3>'+l.map(r=>`<div class="review"><span class="stars" style="--r:${r.stars}" role="img" aria-label="${r.stars} out of 5 stars">★★★★★</span> <b>${esc(r.clientName)}</b>${r.comment?`<br>${esc(r.comment)}`:''}</div>`).join(''):''};
+const rateBtn=b=>reviews.some(r=>r.bookingId===b.id)?'<span class="meta">Reviewed</span>':(b.status==='accepted'&&b.date<=todayStr()?`<button data-r="${b.id}">Rate caterer</button>`:'');
+const flash=(el,t,m)=>{el.className='msg '+t;el.textContent=m};
+const go=h=>{location.hash==='#'+h?render():location.hash=h};
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return btoa(p)}}
+
+function nav(){const u=me();
+ $('#nav').innerHTML='<a class="brand" href="#home">CateringHub</a><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu">'+(u
+  ?(u.role==='client'?'<a href="#bookings">My bookings</a>':'<a href="#dashboard">Dashboard</a>')+`<span>Hi, ${esc(u.name)}</span><a href="#" id="out">Log out</a>`
+  :'<a href="#login">Log in</a><a class="btn" href="#register">Sign up</a>')+'</nav>';
+ const m=$('#menu'),b=$('#bg'),toggle=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};
+ b.onclick=()=>toggle(!m.classList.contains('open'));
+ m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+ const o=$('#out');if(o)o.onclick=e=>{e.preventDefault();save('session',null);go('home')}}
+addEventListener('keydown',e=>{const m=$('#menu');if(e.key==='Escape'&&m&&m.classList.contains('open')){m.classList.remove('open');$('#bg').setAttribute('aria-expanded','false');$('#bg').focus()}});
+addEventListener('resize',()=>{const m=$('#menu');if(m&&innerWidth>720){m.classList.remove('open');$('#bg').setAttribute('aria-expanded','false')}});
+
+function home(){
+ $('#app').innerHTML=`<section class="hero"><h1>Find a caterer for your wedding, party or function</h1><p>Compare caterers in and around Durban and book your date online.</p></section>
+ <div class="filters"><input id="q" type="search" placeholder="Search by name or area" aria-label="Search caterers">
+ <select id="ev" aria-label="Event type"><option value="">All event types</option>${EVENTS.map(e=>`<option>${e}</option>`).join('')}</select>
+ <select id="mr" aria-label="Minimum rating"><option value="0">Any rating</option><option value="4">4 stars and up</option><option value="4.5">4.5 stars and up</option></select>
+ <select id="sort" aria-label="Sort by"><option value="rating">Top rated</option><option value="price">Lowest price</option></select></div>
+ <div id="grid" class="grid"></div><p id="none" class="empty" hidden>No caterers match. Try another area, event type or rating.</p>
+ <section class="how"><h2>How it works</h2><ol><li><h3>Find a caterer</h3><p>Search by area, event type and rating.</p></li><li><h3>Send a request</h3><p>Choose your date and guest count. It takes under a minute.</p></li><li><h3>Get an answer</h3><p>The caterer accepts or declines, and you see it in My bookings.</p></li></ol></section>`;
+ const draw=()=>{const q=$('#q').value.trim().toLowerCase(),ev=$('#ev').value,byPrice=$('#sort').value==='price',mr=+$('#mr').value;
+  const l=caterers.filter(c=>(!ev||c.events.includes(ev))&&(c.rating||0)>=mr&&(!q||(c.name+' '+c.area).toLowerCase().includes(q)))
+   .sort((a,b)=>byPrice?a.from-b.from:(b.rating||0)-(a.rating||0));
+  $('#none').hidden=l.length>0;
+  $('#grid').innerHTML=l.map(c=>`<article class="card"><h3>${esc(c.name)}</h3><div class="meta">${esc(c.area)}</div>${stars(c)}<p>${esc(c.about)}</p>
+   <div class="tags">${c.events.map(e=>`<span>${esc(e)}</span>`).join('')}</div><div class="price">From R${Number(c.from).toLocaleString('en-ZA')}</div>
+   <button data-id="${c.id}">View and book</button></article>`).join('')};
+ ['#q','#ev','#mr','#sort'].forEach(s=>$(s).oninput=draw);draw();
+ $('#grid').onclick=e=>{const b=e.target.closest('button');if(b)openCaterer(b.dataset.id)}}
+
+function openCaterer(id){const c=caterers.find(x=>x.id==id),u=me(),d=$('#dlg'),today=todayStr();let form;
+ if(!u)form='<p><a href="#login" data-x>Log in</a> or <a href="#register" data-x>sign up</a> to book this caterer.</p>';
+ else if(u.role!=='client')form='<p class="meta">Caterer accounts can’t make bookings. Log in as a client to book.</p>';
+ else form=`<form id="bf"><label>Event type<select name="event">${c.events.map(e=>`<option>${e}</option>`).join('')}</select></label>
+  <label>Event date<input type="date" name="date" min="${today}" required></label>
+  <label>Number of guests<input type="number" name="guests" min="10" max="2000" required></label>
+  <label>Notes (optional)<input name="notes" maxlength="200"></label><div id="bm" role="alert"></div><button>Send booking request</button></form>`;
+ d.innerHTML=`<h2>${esc(c.name)}</h2><p class="meta">${esc(c.area)}</p>${stars(c)}<p>${esc(c.about)}</p>
+  <p class="price">From R${Number(c.from).toLocaleString('en-ZA')}</p>${revs(c.id)}${form}<button class="ghost" id="cl" type="button">Close</button>`;
+ d.showModal();$('#cl').onclick=()=>d.close();
+ d.querySelectorAll('[data-x]').forEach(a=>a.onclick=()=>d.close());
+ const f=$('#bf');if(f)f.onsubmit=e=>{e.preventDefault();const v=new FormData(f);
+  if(bookings.some(b=>b.clientId===u.id&&b.catererId===c.id&&b.date===v.get('date')&&['pending','accepted'].includes(b.status)))
+   return flash($('#bm'),'err','You already have a request with this caterer for that date.');
+  bookings.push({id:Date.now(),clientId:u.id,clientName:u.name,catererId:c.id,event:v.get('event'),date:v.get('date'),guests:+v.get('guests'),notes:v.get('notes').trim(),status:'pending'});
+  save('bookings',bookings);d.close();go('bookings')}}
+
+function bookingsPage(){const u=me(),mine=bookings.filter(b=>b.clientId===u.id).sort((a,b)=>b.id-a.id);
+ $('#app').innerHTML=`<section class="wrap"><h2>My bookings</h2>`+(mine.length?mine.map(b=>{const c=caterers.find(x=>x.id==b.catererId)||{name:'Removed caterer'};
+  return `<article class="card row"><div><h3>${esc(c.name)}</h3><div class="meta">${esc(b.event)} on ${fmt(b.date)} for ${b.guests} guests</div></div>
+  <span class="badge ${b.status}">${b.status}</span>${['pending','accepted'].includes(b.status)?`<button class="ghost" data-c="${b.id}">Cancel</button>`:''}${rateBtn(b)}</article>`}).join('')
+  :'<p class="meta">No bookings yet. <a href="#home">Browse caterers</a> and send your first request.</p>')+'</section>';
+ $('#app').onclick=e=>{const r=e.target.closest('[data-r]');if(r)return openRate(r.dataset.r);const b=e.target.closest('[data-c]');if(!b)return;bookings.find(y=>y.id==b.dataset.c).status='cancelled';save('bookings',bookings);bookingsPage()}}
+
+function openRate(id){const b=bookings.find(x=>x.id==id),c=caterers.find(x=>x.id==b.catererId),d=$('#dlg');
+ d.innerHTML=`<h2>Rate ${esc(c.name)}</h2><form id="rf"><div class="rate" role="radiogroup" aria-label="Your rating">${[5,4,3,2,1].map(n=>`<input type="radio" name="stars" id="s${n}" value="${n}" required><label for="s${n}" title="${n} star${n>1?'s':''}"><span class="sr">${n} star${n>1?'s':''}</span>★</label>`).join('')}</div>
+  <label>Comment (optional)<input name="comment" maxlength="200"></label><button>Submit review</button></form><button class="ghost" id="cl" type="button">Cancel</button>`;
+ d.showModal();$('#cl').onclick=()=>d.close();
+ $('#rf').onsubmit=e=>{e.preventDefault();const v=new FormData(e.target),n=+v.get('stars');
+  reviews.push({id:Date.now(),bookingId:b.id,catererId:c.id,clientName:me().name,stars:n,comment:v.get('comment').trim()});
+  c.rating=Math.round(((c.rating||0)*c.count+n)/(c.count+1)*10)/10;c.count++;
+  save('reviews',reviews);save('caterers',caterers);d.close();bookingsPage()}}
+
+function dashboard(){const u=me(),mine=caterers.find(c=>c.ownerId===u.id),
+ inc=mine?bookings.filter(b=>b.catererId===mine.id).sort((a,b)=>a.date.localeCompare(b.date)):[];
+ $('#app').innerHTML=`<section class="wrap"><h2>${mine?'Your listing':'Create your listing'}</h2>${mine?'':'<p class="meta">Clients can book you once your listing is saved.</p>'}
+ <form id="lf"><label>Company name<input name="name" required value="${esc(mine?.name)}"></label><label>Area<input name="area" required value="${esc(mine?.area)}"></label>
+ <label>Starting price (R)<input type="number" name="from" min="0" required value="${esc(mine?.from)}"></label>
+ <label>About your service<input name="about" maxlength="160" required value="${esc(mine?.about)}"></label>
+ <fieldset><legend>Events you cater for</legend>${EVENTS.map(e=>`<label class="chk"><input type="checkbox" name="ev" value="${e}" ${mine?.events.includes(e)?'checked':''}>${e}</label>`).join('')}</fieldset>
+ <div id="lm" role="alert"></div><button>Save listing</button></form>
+ <h2 class="sp">Booking requests</h2>`+(inc.length?inc.map(b=>`<article class="card row" style="margin-top:12px"><div><h3>${esc(b.clientName)}</h3>
+  <div class="meta">${esc(b.event)} on ${fmt(b.date)} for ${b.guests} guests${b.notes?'. Note: '+esc(b.notes):''}</div></div><span class="badge ${b.status}">${b.status}</span>
+  ${b.status==='pending'?`<button data-a="${b.id}">Accept</button><button class="ghost" data-d="${b.id}">Decline</button>`:''}</article>`).join('')
+  :'<p class="meta">No requests yet.</p>')+'</section>';
+ $('#lf').onsubmit=e=>{e.preventDefault();const v=new FormData(e.target),ev=v.getAll('ev');
+  if(!ev.length)return flash($('#lm'),'err','Pick at least one event type.');
+  const data={name:v.get('name').trim(),area:v.get('area').trim(),from:+v.get('from'),about:v.get('about').trim(),events:ev};
+  if(mine)Object.assign(mine,data);else caterers.push({id:Date.now(),ownerId:u.id,rating:null,count:0,...data});
+  save('caterers',caterers);dashboard();flash($('#lm'),'ok','Listing saved.')};
+ $('#app').onclick=e=>{const a=e.target.closest('[data-a],[data-d]');if(!a)return;
+  bookings.find(y=>y.id==(a.dataset.a||a.dataset.d)).status=a.dataset.a?'accepted':'declined';save('bookings',bookings);dashboard()}}
+
+function authPage(mode){const reg=mode==='register';
+ $('#app').innerHTML=`<section class="wrap narrow"><h2>${reg?'Create your account':'Log in'}</h2><div id="m" role="alert"></div><form id="af">
+ ${reg?'<label>Full name<input name="name" required></label>':''}<label>Email<input type="email" name="email" required></label>
+ <label>Password<input type="password" name="password" ${reg?'minlength="6"':''} required></label>
+ ${reg?'<label>I am a<select name="role"><option value="client">Client hiring a caterer</option><option value="caterer">Caterer</option></select></label>':''}
+ <button>${reg?'Sign up':'Log in'}</button></form>
+ <p>${reg?'Already have an account? <a href="#login">Log in</a>':'No account yet? <a href="#register">Sign up</a>'}</p></section>`;
+ if(!reg&&sessionStorage.getItem('ch_new')){flash($('#m'),'ok','Account created. Log in to continue.');sessionStorage.removeItem('ch_new')}
+ $('#af').onsubmit=async e=>{e.preventDefault();const v=new FormData(e.target),email=v.get('email').trim().toLowerCase(),ph=await hash(v.get('password'));
+  if(reg){if(users.some(x=>x.email===email))return flash($('#m'),'err','That email already has an account. Log in instead.');
+   users.push({id:Date.now(),name:v.get('name').trim(),email,ph,role:v.get('role')});save('users',users);sessionStorage.setItem('ch_new','1');go('login')}
+  else{const u=users.find(x=>x.email===email&&x.ph===ph);if(!u)return flash($('#m'),'err','Wrong email or password.');
+   save('session',{id:u.id,name:u.name,role:u.role});go(u.role==='caterer'?'dashboard':'home')}}}
+
+const routes={home,login:()=>authPage('login'),register:()=>authPage('register'),bookings:bookingsPage,dashboard};
+function render(){const r=location.hash.slice(1)||'home',u=me();
+ if((r==='bookings'&&(!u||u.role!=='client'))||(r==='dashboard'&&(!u||u.role!=='caterer')))return go('login');
+ nav();$('#app').onclick=null;(routes[r]||home)();window.scrollTo(0,0)}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
